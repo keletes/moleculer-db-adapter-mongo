@@ -8,6 +8,7 @@
 - **`dist/` is not tracked.** `@semantic-release/exec` runs `yarn build` before publish, and `files` ships only `dist`. Do NOT commit it in PRs.
 - `yarn.lock` is committed (CI installs with `--frozen-lockfile`).
 - `mongodb`, `moleculer`, `moleculer-db` are peer dependencies (also devDependencies for tests).
+- **DRY:** reuse or extend an existing helper, component or pattern of this repo before writing a new block; extract a shared one rather than copying a block a second time; when deduplicating a delicate path, write tests that pin its current behaviour first. Every behaviour change ships with tests that would fail without it.
 
 ## Commands
 
