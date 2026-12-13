@@ -42,6 +42,8 @@ On a release, semantic-release builds `dist/`, publishes the package to GitHub P
 
 `tag.yml` creates the tag/release with the GitHub App token (org secrets `DEPLOY_APP_ID`, `DEPLOY_APP_PRIVATE_KEY`; the app must be installed on this repo) and publishes with the job's `GITHUB_TOKEN` (`packages: write`). Node 22 is required for `yarn install` (semantic-release engines).
 
+Dependabot (`.github/dependabot.yml`) is security-only (`open-pull-requests-limit: 0`) and its PR titles use `fix(deps)`/`chore(deps)` to pass `pr-title.yml`.
+
 ## Branching: check merge status first
 
 *Always* check whether the current branch has already been merged into `main` before starting work: `git fetch origin`, `git branch -r --merged origin/main`, `git cherry origin/main`, and (squash merges) `gh pr list --head <branch> --state merged`. If merged, branch from an up-to-date `origin/main`. Every change goes through a feature branch and PR; `main` is protected. After a PR merges, check `main` out and fast-forward it before starting anything else.
