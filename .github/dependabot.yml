@@ -1,0 +1,28 @@
+# Security updates only, grouped into one PR per ecosystem (minor and patch); routine version PRs are disabled.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix(deps)"
+      prefix-development: "chore(deps)"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix(deps)"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
